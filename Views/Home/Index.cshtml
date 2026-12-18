@@ -1,0 +1,88 @@
+@{ ViewData["Title"] = "Welcome"; }
+
+<section class="hero-panel p-4 p-md-5 mb-4 shadow-sm">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+            <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 mb-3">
+                <i class="bi bi-stars me-1"></i>ASP.NET Core 8 &middot; PdfPig &middot; QuestPDF
+            </span>
+            <h1 class="display-5 fw-bold mb-3">AI-Powered Resume &amp; Job Matcher</h1>
+            <p class="lead text-secondary mb-4">
+                Upload PDF resumes, extract structured skills and experience, match candidates against job descriptions with weighted scoring, and generate actionable improvement &amp; PDF reports.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-primary btn-lg px-4" asp-controller="Account" asp-action="Login">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Login
+                </a>
+                <a class="btn btn-outline-primary btn-lg px-4" asp-controller="Account" asp-action="Register">
+                    <i class="bi bi-person-plus me-2"></i>Register as Candidate
+                </a>
+                <a class="btn btn-outline-secondary btn-lg px-4" href="/swagger" target="_blank" rel="noopener">
+                    <i class="bi bi-braces me-2"></i>API Docs
+                </a>
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-header"><i class="bi bi-pie-chart-fill text-primary me-2"></i>Matching Weights</div>
+                <div class="card-body small">
+                    <div class="mb-2">
+                        <div class="d-flex justify-content-between mb-1"><span>Skills Match</span><strong>50%</strong></div>
+                        <div class="progress score-bar"><div class="progress-bar" style="width:50%"></div></div>
+                    </div>
+                    <div class="mb-2">
+                        <div class="d-flex justify-content-between mb-1"><span>Qualifications</span><strong>20%</strong></div>
+                        <div class="progress score-bar"><div class="progress-bar" style="width:20%"></div></div>
+                    </div>
+                    <div class="mb-2">
+                        <div class="d-flex justify-content-between mb-1"><span>Experience</span><strong>15%</strong></div>
+                        <div class="progress score-bar"><div class="progress-bar" style="width:15%"></div></div>
+                    </div>
+                    <div>
+                        <div class="d-flex justify-content-between mb-1"><span>Job Keywords</span><strong>15%</strong></div>
+                        <div class="progress score-bar"><div class="progress-bar" style="width:15%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="row g-3">
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <div class="feature-icon bg-primary-subtle text-primary mb-3"><i class="bi bi-file-earmark-pdf"></i></div>
+                <h5 class="card-title fw-semibold">PDF Resume Parsing</h5>
+                <p class="card-text text-muted small mb-0">Validates PDF uploads and automatically extracts candidate name, skills, education, projects, and years of experience.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <div class="feature-icon bg-success-subtle text-success mb-3"><i class="bi bi-bar-chart-line"></i></div>
+                <h5 class="card-title fw-semibold">Candidate Ranking</h5>
+                <p class="card-text text-muted small mb-0">Admins can run batch matching across all resumes for any job description and immediately identify top candidates.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <div class="feature-icon bg-info-subtle text-info mb-3"><i class="bi bi-magic"></i></div>
+                <h5 class="card-title fw-semibold">Resume Improvement</h5>
+                <p class="card-text text-muted small mb-0">Detects missing skills and weak sections, providing tailored AI or rule-based recommendations per target job.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <div class="feature-icon bg-danger-subtle text-danger mb-3"><i class="bi bi-filetype-pdf"></i></div>
+                <h5 class="card-title fw-semibold">Exportable PDFs</h5>
+                <p class="card-text text-muted small mb-0">Download structured QuestPDF analysis reports for job rankings or individual candidate performance summaries.</p>
+            </div>
+        </div>
+    </div>
+</div>

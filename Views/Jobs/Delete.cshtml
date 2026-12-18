@@ -1,0 +1,5 @@
+@model JobDescription
+@{ ViewData["Title"] = "Delete Job"; }
+<div class="alert alert-danger">Delete <strong>@Model.Title</strong> at @Model.CompanyName? Related matching results and reports will also be removed.</div>
+<form asp-action="Delete" method="post"><input type="hidden" asp-for="Id" />
+    <button class="btn btn-danger" type="submit">Delete</button> <a class="btn btn-secondary" asp-action="Index">Cancel</a></form>

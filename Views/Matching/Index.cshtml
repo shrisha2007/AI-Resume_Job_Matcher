@@ -1,0 +1,12 @@
+@model MatchingIndexViewModel
+@{ ViewData["Title"] = "Matching"; }
+<h2>Resume Matching</h2>
+<div class="card shadow-sm"><div class="card-body">
+    <form asp-action="Run" method="post" class="row g-2">
+        <div class="col-md-8"><select name="jobId" class="form-select" required>
+            <option value="">-- Select a job description --</option>
+            @foreach (var j in Model.Jobs) { <option value="@j.Id">@j.Title - @j.CompanyName</option> }
+        </select></div>
+        <div class="col-md-4"><button class="btn btn-success w-100" type="submit">Match all resumes &amp; rank</button></div>
+    </form>
+</div></div>

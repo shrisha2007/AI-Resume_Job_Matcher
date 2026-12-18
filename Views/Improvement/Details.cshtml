@@ -1,0 +1,16 @@
+@model ImprovementReport
+@{ ViewData["Title"] = "Improvement Report"; }
+<h2>Improvement report</h2>
+<p class="text-muted">@Model.Resume?.FileName for <strong>@Model.JobDescription?.Title</strong> &middot; @Model.CreatedAt.ToString("yyyy-MM-dd HH:mm") &middot; <span class="badge bg-info text-dark">@Model.Source</span> &middot; current match <partial name="_ScoreBadge" model="Model.OverallScore" /></p>
+<div class="row g-3 mb-3">
+    <div class="col-md-6"><div class="card shadow-sm h-100"><div class="card-header">Matching skills</div><div class="card-body"><partial name="_SkillBadges" model='new SkillBadgeModel(Model.MatchedSkills, "bg-success")' /></div></div></div>
+    <div class="col-md-6"><div class="card shadow-sm h-100"><div class="card-header">Missing skills</div><div class="card-body"><partial name="_SkillBadges" model='new SkillBadgeModel(Model.MissingSkills, "bg-danger")' /></div></div></div>
+</div>
+<div class="card shadow-sm mb-3"><div class="card-header">Weak sections</div><ul class="list-group list-group-flush">
+    @foreach (var w in Model.WeakSections.Split('\n', StringSplitOptions.RemoveEmptyEntries)) { <li class="list-group-item">@w</li> }
+    @if (string.IsNullOrWhiteSpace(Model.WeakSections)) { <li class="list-group-item text-muted">No weak sections detected.</li> }
+</ul></div>
+<div class="card shadow-sm"><div class="card-header">Suggestions</div><ul class="list-group list-group-flush">
+    @foreach (var s in Model.Suggestions.Split('\n', StringSplitOptions.RemoveEmptyEntries)) { <li class="list-group-item">@s</li> }
+</ul></div>
+<a class="btn btn-secondary mt-3" asp-action="MyReports">All reports</a>

@@ -1,0 +1,3 @@
+@model double
+@{ var cls = Model >= 70 ? "bg-success" : Model >= 40 ? "bg-warning text-dark" : "bg-danger"; }
+<span class="badge @cls">@Model.ToString("0.#")%</span>

@@ -1,0 +1,52 @@
+@model LoginViewModel
+@{ ViewData["Title"] = "Login"; }
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h3 class="fw-bold mb-1">Sign in</h3>
+                <p class="text-muted small mb-3">Access your Resume Matcher workspace</p>
+                <form asp-action="Login" method="post">
+                    <input type="hidden" asp-for="ReturnUrl" />
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-2"></div>
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email" id="loginEmail" class="form-control" autocomplete="username" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label"></label>
+                        <input asp-for="Password" id="loginPassword" class="form-control" autocomplete="current-password" />
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input asp-for="RememberMe" class="form-check-input" />
+                        <label asp-for="RememberMe" class="form-check-label"></label>
+                    </div>
+                    <button class="btn btn-primary w-100" type="submit">Login</button>
+                </form>
+                <div class="mt-3 d-flex justify-content-between small">
+                    <a asp-action="ForgotPassword">Forgot password?</a>
+                    <a asp-action="Register">Create candidate account</a>
+                </div>
+            </div>
+        </div>
+        <div class="card mt-3 bg-light border-0">
+            <div class="card-body py-2 px-3 d-flex justify-content-between align-items-center small">
+                <div>
+                    <span class="fw-semibold">Demo Admin:</span>
+                    <code>admin@resumematcher.local</code> / <code>Admin@12345</code>
+                </div>
+                <button type="button" class="btn btn-sm btn-outline-primary" id="fillDemoAdmin">Fill</button>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+    <script>
+        document.getElementById('fillDemoAdmin')?.addEventListener('click', function () {
+            document.getElementById('loginEmail').value = 'admin@resumematcher.local';
+            document.getElementById('loginPassword').value = 'Admin@12345';
+        });
+    </script>
+}

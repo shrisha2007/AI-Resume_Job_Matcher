@@ -1,0 +1,26 @@
+@model CandidateDashboardViewModel
+@{ ViewData["Title"] = "My Dashboard"; }
+<h2 class="mb-3">My Dashboard</h2>
+<div class="row g-3">
+    <div class="col-lg-6"><div class="card shadow-sm h-100"><div class="card-header d-flex justify-content-between">My resumes <a asp-controller="Resumes" asp-action="Upload">Upload</a></div>
+        <ul class="list-group list-group-flush">
+            @foreach (var r in Model.Resumes) { <li class="list-group-item"><a asp-controller="Resumes" asp-action="Details" asp-route-id="@r.Id">@r.FileName</a> <span class="small text-muted">@r.UploadedAt.ToString("yyyy-MM-dd")</span></li> }
+            @if (!Model.Resumes.Any()) { <li class="list-group-item text-muted">No resumes uploaded yet.</li> }
+        </ul></div></div>
+    <div class="col-lg-6"><div class="card shadow-sm h-100"><div class="card-header d-flex justify-content-between">Matching scores <a asp-controller="Matching" asp-action="Check">Check a job</a></div>
+        <ul class="list-group list-group-flush">
+            @foreach (var m in Model.Results) { <li class="list-group-item d-flex justify-content-between"><a asp-controller="Matching" asp-action="Result" asp-route-id="@m.Id">@m.JobDescription?.Title - @m.Resume?.FileName</a><partial name="_ScoreBadge" model="m.OverallScore" /></li> }
+            @if (!Model.Results.Any()) { <li class="list-group-item text-muted">No matches yet.</li> }
+        </ul></div></div>
+    <div class="col-lg-6"><div class="card shadow-sm h-100"><div class="card-header">Most frequently missing skills</div>
+        <div class="card-body">
+            @foreach (var kv in Model.TopMissingSkills) { <span class="badge bg-danger me-1 mb-1">@kv.Key (@kv.Value)</span> }
+            @if (!Model.TopMissingSkills.Any()) { <span class="text-muted">Nothing missing - or no matches run yet.</span> }
+        </div></div></div>
+    <div class="col-lg-6"><div class="card shadow-sm h-100"><div class="card-header d-flex justify-content-between">Improvement suggestions <a asp-controller="Improvement" asp-action="Index">New report</a></div>
+        <ul class="list-group list-group-flush">
+            @foreach (var rep in Model.Reports) { <li class="list-group-item"><a asp-controller="Improvement" asp-action="Details" asp-route-id="@rep.Id">@rep.JobDescription?.Title</a> <span class="small text-muted">@rep.CreatedAt.ToString("yyyy-MM-dd") &middot; @rep.Source</span></li> }
+            @if (!Model.Reports.Any()) { <li class="list-group-item text-muted">No reports yet.</li> }
+        </ul></div></div>
+</div>
+<div class="mt-4"><a class="btn btn-outline-secondary" asp-controller="Reports" asp-action="Index">Download PDF report</a></div>

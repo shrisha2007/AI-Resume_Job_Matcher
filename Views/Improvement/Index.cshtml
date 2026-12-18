@@ -1,0 +1,19 @@
+@model ResumeJobSelectionViewModel
+@{ ViewData["Title"] = "Improve Resume"; }
+<h2>AI Resume Improvement</h2>
+@if (!Model.Resumes.Any())
+{
+    <div class="alert alert-warning">Upload a resume first. <a asp-controller="Resumes" asp-action="Upload">Upload now</a></div>
+}
+else
+{
+<div class="card shadow-sm"><div class="card-body">
+    <form asp-action="Generate" method="post">
+        <div class="mb-3"><label class="form-label">Resume</label><select name="resumeId" class="form-select" required>
+            @foreach (var r in Model.Resumes) { <option value="@r.Id">@r.FileName (@r.CandidateName)</option> }</select></div>
+        <div class="mb-3"><label class="form-label">Target job</label><select name="jobId" class="form-select" required>
+            @foreach (var j in Model.Jobs) { <option value="@j.Id">@j.Title - @j.CompanyName</option> }</select></div>
+        <button class="btn btn-primary" type="submit">Generate report</button>
+    </form>
+</div></div>
+}

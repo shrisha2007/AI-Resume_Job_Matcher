@@ -1,0 +1,10 @@
+@model JobDescription
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<div class="row">
+    <div class="col-md-6 mb-3"><label asp-for="Title" class="form-label"></label><input asp-for="Title" class="form-control" /><span asp-validation-for="Title" class="text-danger"></span></div>
+    <div class="col-md-6 mb-3"><label asp-for="CompanyName" class="form-label"></label><input asp-for="CompanyName" class="form-control" /><span asp-validation-for="CompanyName" class="text-danger"></span></div>
+</div>
+<div class="mb-3"><label asp-for="RequiredSkills" class="form-label"></label><input asp-for="RequiredSkills" class="form-control" placeholder="C#, SQL Server, ASP.NET Core" /><span asp-validation-for="RequiredSkills" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Qualifications" class="form-label"></label><input asp-for="Qualifications" class="form-control" /><span asp-validation-for="Qualifications" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="ExperienceRequired" class="form-label"></label><input asp-for="ExperienceRequired" class="form-control" type="number" min="0" max="50" /><span asp-validation-for="ExperienceRequired" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Details" class="form-label"></label><textarea asp-for="Details" class="form-control" rows="6"></textarea><span asp-validation-for="Details" class="text-danger"></span></div>

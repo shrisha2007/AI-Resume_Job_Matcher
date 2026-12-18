@@ -1,0 +1,12 @@
+@model List<ImprovementReport>
+@{ ViewData["Title"] = "Improvement Reports"; }
+<h2>Improvement Reports</h2>
+<div class="card shadow-sm"><div class="table-responsive"><table class="table mb-0">
+    <thead><tr><th>Date</th><th>Resume</th><th>Job</th><th>Score</th><th>Source</th><th></th></tr></thead><tbody>
+    @foreach (var r in Model)
+    {
+        <tr><td>@r.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td><td>@r.Resume?.FileName</td><td>@r.JobDescription?.Title</td><td><partial name="_ScoreBadge" model="r.OverallScore" /></td><td>@r.Source</td>
+            <td><a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@r.Id">Open</a></td></tr>
+    }
+    @if (!Model.Any()) { <tr><td colspan="6" class="text-muted">No reports yet. <a asp-action="Index">Create one</a></td></tr> }
+    </tbody></table></div></div>

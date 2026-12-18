@@ -1,0 +1,24 @@
+@model List<JobDescription>
+@{ ViewData["Title"] = "Jobs"; var isAdmin = User.IsInRole("Admin"); }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Job Descriptions</h2>
+    @if (isAdmin) { <a class="btn btn-primary" asp-action="Create"><i class="bi bi-plus-lg"></i> Add Job</a> }
+</div>
+<form method="get" class="mb-3"><div class="input-group"><input name="search" value="@ViewData["Search"]" class="form-control" placeholder="Search title, company or skill" /><button class="btn btn-outline-secondary">Search</button></div></form>
+<div class="row g-3">
+@foreach (var j in Model)
+{
+    <div class="col-md-6"><div class="card shadow-sm h-100"><div class="card-body">
+        <h5 class="card-title">@j.Title</h5><h6 class="text-muted">@j.CompanyName</h6>
+        <p class="mb-1"><partial name="_SkillBadges" model='new SkillBadgeModel(j.RequiredSkills, "bg-primary")' /></p>
+        <p class="small text-muted mb-2">Experience: @j.ExperienceRequired yr(s)</p>
+        <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@j.Id">View</a>
+        @if (isAdmin)
+        {
+            <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@j.Id">Edit</a>
+            <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@j.Id">Delete</a>
+        }
+    </div></div></div>
+}
+@if (!Model.Any()) { <p class="text-muted">No job descriptions found.</p> }
+</div>

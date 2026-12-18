@@ -1,0 +1,4 @@
+@model SkillBadgeModel
+@{ var items = TextUtils.SplitList(Model.Skills); }
+@if (items.Count == 0) { <span class="text-muted">-</span> }
+else { foreach (var s in items) { <span class="badge @Model.Css me-1 mb-1">@s</span> } }

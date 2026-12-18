@@ -1,0 +1,18 @@
+@model List<Resume>
+@{ ViewData["Title"] = "Resumes"; }
+<div class="d-flex justify-content-between align-items-center mb-3"><h2>Resumes</h2><a class="btn btn-primary" asp-action="Upload"><i class="bi bi-upload"></i> Upload PDF(s)</a></div>
+<div class="card shadow-sm"><div class="table-responsive"><table class="table table-hover mb-0 align-middle">
+    <thead><tr><th>Candidate</th><th>File</th><th>Skills</th><th>Exp (yrs)</th><th>Uploaded</th><th></th></tr></thead>
+    <tbody>
+    @foreach (var r in Model)
+    {
+        <tr><td>@r.CandidateName</td><td>@r.FileName</td><td style="max-width:300px"><partial name="_SkillBadges" model='new SkillBadgeModel(string.Join(", ", TextUtils.SplitList(r.Skills).Take(6)), "bg-secondary")' /></td>
+            <td>@r.ExperienceYears</td><td>@r.UploadedAt.ToString("yyyy-MM-dd")</td>
+            <td class="text-end">
+                <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@r.Id">View</a>
+                <a class="btn btn-sm btn-outline-secondary" asp-action="Download" asp-route-id="@r.Id">PDF</a>
+                <form asp-action="Delete" asp-route-id="@r.Id" method="post" class="d-inline" onsubmit="return confirm('Delete this resume?');"><button class="btn btn-sm btn-outline-danger">Delete</button></form>
+            </td></tr>
+    }
+    @if (!Model.Any()) { <tr><td colspan="6" class="text-muted">No resumes uploaded yet.</td></tr> }
+    </tbody></table></div></div>

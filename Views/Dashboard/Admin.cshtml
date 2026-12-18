@@ -1,0 +1,64 @@
+@model AdminDashboardViewModel
+@{ ViewData["Title"] = "Admin Dashboard"; }
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h2 class="mb-0">Admin Dashboard</h2>
+    <div class="d-flex flex-wrap gap-2">
+        <a class="btn btn-primary" asp-controller="Jobs" asp-action="Create"><i class="bi bi-plus-lg me-1"></i>Add Job</a>
+        <a class="btn btn-outline-primary" asp-controller="Resumes" asp-action="Upload"><i class="bi bi-upload me-1"></i>Upload Resumes</a>
+        <a class="btn btn-success" asp-controller="Matching" asp-action="Index"><i class="bi bi-sliders me-1"></i>Run Matching</a>
+        <a class="btn btn-outline-secondary" asp-controller="Reports" asp-action="Index"><i class="bi bi-filetype-pdf me-1"></i>PDF Reports</a>
+    </div>
+</div>
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="card card-stat text-center shadow-sm"><div class="card-body">
+            <i class="bi bi-file-earmark-pdf text-primary fs-4"></i>
+            <div class="display-6">@Model.TotalResumes</div>
+            <div class="text-muted small">Resumes</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card card-stat text-center shadow-sm"><div class="card-body">
+            <i class="bi bi-briefcase text-info fs-4"></i>
+            <div class="display-6">@Model.TotalJobs</div>
+            <div class="text-muted small">Job Descriptions</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card card-stat text-center shadow-sm"><div class="card-body">
+            <i class="bi bi-people text-success fs-4"></i>
+            <div class="display-6">@Model.TotalCandidates</div>
+            <div class="text-muted small">Candidates</div>
+        </div></div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card card-stat text-center shadow-sm"><div class="card-body">
+            <i class="bi bi-check2-all text-warning fs-4"></i>
+            <div class="display-6">@Model.TotalMatches</div>
+            <div class="text-muted small">Matching Results</div>
+        </div></div>
+    </div>
+</div>
+<div class="row g-3">
+    <div class="col-lg-6"><div class="card shadow-sm h-100"><div class="card-header">Best candidate per job</div>
+        <div class="table-responsive"><table class="table table-hover mb-0 align-middle">
+            <thead><tr><th>Job</th><th>Best candidate</th><th>Score</th></tr></thead>
+            <tbody>
+            @foreach (var b in Model.BestPerJob)
+            {
+                <tr><td><a asp-controller="Matching" asp-action="Results" asp-route-jobId="@b.JobId">@b.JobTitle</a><div class="small text-muted">@b.CompanyName</div></td><td>@b.CandidateName</td><td><partial name="_ScoreBadge" model="b.Score" /></td></tr>
+            }
+            @if (!Model.BestPerJob.Any()) { <tr><td colspan="3" class="text-muted">No matching results yet.</td></tr> }
+            </tbody></table></div></div></div>
+    <div class="col-lg-6"><div class="card shadow-sm h-100"><div class="card-header">Top candidate rankings</div>
+        <div class="table-responsive"><table class="table table-hover mb-0 align-middle">
+            <thead><tr><th>#</th><th>Candidate</th><th>Job</th><th>Score</th></tr></thead>
+            <tbody>
+            @{ var i = 1; }
+            @foreach (var m in Model.TopRankings)
+            {
+                <tr><td>@(i++)</td><td>@m.Resume?.CandidateName</td><td>@m.JobDescription?.Title</td><td><partial name="_ScoreBadge" model="m.OverallScore" /></td></tr>
+            }
+            @if (!Model.TopRankings.Any()) { <tr><td colspan="4" class="text-muted">No rankings yet.</td></tr> }
+            </tbody></table></div></div></div>
+</div>
