@@ -28,13 +28,13 @@ Models (entities, ViewModels, Dtos) | Views | Controllers (+ Api) | Services | I
 ## Feature map
 | Step | Where |
 |---|---|
-| 2 Identity, roles, forgot/reset password | `Controllers/AccountController`, `Program.cs`, `Data/DbSeeder` |
-| 3 Job management | `JobsController`, `JobService` |
-| 4 Resume upload + PdfPig | `ResumesController`, `ResumeService`, `PdfPigTextExtractor`, `ResumeParser` |
-| 5 Matching & ranking | `IMatchingService` / `MatchingService` |
-| 6 Improvement reports (AI + fallback) | `ImprovementService` (set `AI:ApiKey` to enable AI) |
-| 7 Dashboards, PDF reports | `DashboardController`, `ReportsController`, `ReportService` (QuestPDF) |
-| 8 REST API, Swagger, middleware, logging, tests | `Controllers/Api/*`, `Middleware/*`, Serilog in `Program.cs`, `ResumeJobMatcher.Tests` |
+| 1 Identity, roles, forgot/reset password | `Controllers/AccountController`, `Program.cs`, `Data/DbSeeder` |
+| 2 Job management | `JobsController`, `JobService` |
+| 3 Resume upload + PdfPig | `ResumesController`, `ResumeService`, `PdfPigTextExtractor`, `ResumeParser` |
+| 4 Matching & ranking | `IMatchingService` / `MatchingService` |
+| 5 Improvement reports (AI + fallback) | `ImprovementService` (set `AI:ApiKey` to enable AI) |
+| 6 Dashboards, PDF reports | `DashboardController`, `ReportsController`, `ReportService` (QuestPDF) |
+| 7 REST API, Swagger, middleware, logging, tests | `Controllers/Api/*`, `Middleware/*`, Serilog in `Program.cs`, `ResumeJobMatcher.Tests` |
 
 ## Matching formula
 Overall = Skills 50% + Qualifications 20% + Experience 15% + Job keywords 15%.
